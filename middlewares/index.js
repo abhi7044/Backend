@@ -28,11 +28,20 @@ app.get("/err", (req, res) => {
     abcd = abcd;
 });
 
+// Lecture 4
+app.get("/admin", (req, res) => {
+    throw new ExpressError(403, "Access to admin is forbidden");
+});
+
 // Lecture 3
 app.use((err, req, res, next) => {
     let { status = 500, message = "Some Error Occured" } = err;
     res.status(status).send(message );
 });
+// app.use((err, req, res, next) => {
+//     let { status, message } = err;
+//     res.status(status).send(message ); // without set any default status or message it give the undefined .
+// });
 
 // Lecture -2
 // app.use((err, req, res, next) => {
