@@ -31,6 +31,10 @@
              <form method="POST" action="/chats/<%= chat._id %>?_method=DELETE">
                 <button>delete</button>
              </form>
+            <!-- show route of the error Handling middleware -->
+            <form action="/chats/<%= chat._id %>" method="GET">
+                <button>Show</button>
+            </form>  
             <!--  -->
         </div>
         
